@@ -40,8 +40,14 @@ interface GameState {
   volume: number;
   hostPanelVisible: boolean;
   activeQuestion: ActiveQuestionRef | null;
+  uploadedImages: Record<string, string>;
+  sheetUrl: string;
+  lastSyncedAt: string | null;
 
   setScreen: (screen: GameScreen) => void;
+  setSheetSync: (sheetUrl: string, lastSyncedAt: string | null) => void;
+  addUploadedImages: (images: Record<string, string>) => void;
+  clearUploadedImages: () => void;
   setSettings: (partial: Partial<GameSettings>) => void;
   setTeams: (teams: Team[]) => void;
   loadBoardData: (categories: CategoryColumn[], finalQuestion: FinalQuestion | null) => void;
@@ -104,8 +110,21 @@ export const useGameStore = create<GameState>()(
       volume: 0.7,
       hostPanelVisible: false,
       activeQuestion: null,
+      uploadedImages: {},
+      sheetUrl: '',
+      lastSyncedAt: null,
 
       setScreen: (screen) => set({ screen }),
+
+      setSheetSync: (sheetUrl, lastSyncedAt) =>
+        set({ sheetUrl, lastSyncedAt }),
+
+      addUploadedImages: (images) =>
+        set((state) => ({
+          uploadedImages: { ...state.uploadedImages, ...images },
+        })),
+
+      clearUploadedImages: () => set({ uploadedImages: {} }),
 
       setSettings: (partial) =>
         set((state) => ({
@@ -342,6 +361,8 @@ export const useGameStore = create<GameState>()(
         history: state.history,
         muted: state.muted,
         volume: state.volume,
+        sheetUrl: state.sheetUrl,
+        lastSyncedAt: state.lastSyncedAt,
       }),
     }
   )

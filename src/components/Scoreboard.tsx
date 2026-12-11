@@ -47,12 +47,15 @@ export const Scoreboard: React.FC = () => {
     setDeltaInput('');
   };
 
+  const cols = teams.length > 5 ? 5 : Math.max(1, teams.length);
+  const compact = teams.length > 5;
+
   return (
-    <div className="w-full px-4 sm:px-6 pb-5 pt-2">
+    <div className="w-full px-4 sm:px-6 pb-4 pt-2">
       <div
-        className="grid gap-3 max-w-7xl mx-auto"
+        className="grid gap-2.5 max-w-7xl mx-auto"
         style={{
-          gridTemplateColumns: `repeat(${teams.length}, minmax(0, 1fr))`,
+          gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
         }}
       >
         {teams.map((team, idx) => {
@@ -63,7 +66,9 @@ export const Scoreboard: React.FC = () => {
             <motion.div
               key={team.id}
               layout
-              className={`relative rounded-2xl bg-white px-4 py-3.5 border transition shadow-xs ${
+              className={`relative rounded-2xl bg-white border transition shadow-xs ${
+                compact ? 'px-3 py-2.5' : 'px-4 py-3.5'
+              } ${
                 isTurn
                   ? 'ring-3 ring-[#FF1A33] border-[#FF1A33] shadow-md'
                   : 'border-zinc-200'
@@ -101,7 +106,7 @@ export const Scoreboard: React.FC = () => {
               </div>
 
               <div
-                className={`mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${
+                className={`${compact ? 'mt-1 text-xl sm:text-2xl' : 'mt-2 text-2xl sm:text-3xl'} font-extrabold tracking-tight tabular-nums ${
                   team.score < 0 ? 'text-[#FF1A33]' : 'text-[#121214]'
                 }`}
               >

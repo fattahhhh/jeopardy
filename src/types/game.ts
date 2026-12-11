@@ -10,6 +10,8 @@ export interface QuestionItem {
   pertanyaan: string;
   jawaban: string;
   catatanHost: string;
+  gambar?: string;
+  options?: string[];
   isDailyDouble: boolean;
   isCaseStudy?: boolean;
   used: boolean;
@@ -21,6 +23,7 @@ export interface FinalQuestion {
   pertanyaan: string;
   jawaban: string;
   catatanHost: string;
+  gambar?: string;
 }
 
 export interface CategoryColumn {
@@ -77,6 +80,11 @@ export const TEAM_COLOR_PALETTE = [
   { name: 'Hijau', hex: '#16A34A' },
   { name: 'Oranye', hex: '#F59E0B' },
   { name: 'Ungu', hex: '#7C3AED' },
+  { name: 'Cyan', hex: '#0891B2' },
+  { name: 'Teal', hex: '#0D9488' },
+  { name: 'Indigo', hex: '#4F46E5' },
+  { name: 'Magenta', hex: '#C026D3' },
+  { name: 'Cokelat', hex: '#92400E' },
 ] as const;
 
 export const DEFAULT_SETTINGS: GameSettings = {

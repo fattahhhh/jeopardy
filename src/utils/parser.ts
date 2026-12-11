@@ -33,6 +33,50 @@ function isTruthyYa(raw: unknown): boolean {
   return val === 'ya' || val === 'yes' || val === 'true' || val === '1';
 }
 
+export function buildGoogleSheetCsvUrls(inputUrl: string): string[] {
+  const trimmed = inputUrl.trim();
+  if (!trimmed) return [];
+
+  // Already a CSV export/publish link
+  if (trimmed.includes('output=csv') || trimmed.includes('format=csv') || trimmed.includes('tqx=out:csv')) {
+    return [trimmed];
+  }
+
+  // Published to web HTML link -> convert to CSV
+  if (trimmed.includes('/pubhtml')) {
+    const base = trimmed.split('/pubhtml')[0];
+    return [`${base}/pub?output=csv`];
+  }
+
+  const idMatch = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if (!idMatch || idMatch[1] === 'e') return [];
+
+  const spreadsheetId = idMatch[1];
+  const gidMatch = trimmed.match(/[?#&]gid=(\d+)/);
+  const gid = gidMatch ? gidMatch[1] : '0';
+
+  return [
+    `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:csv&gid=${gid}`,
+    `https://docs.google.com/spreadsheets/d/${spreadsheetId}/export?format=csv&gid=${gid}`,
+  ];
+}
+
+export function buildGoogleSheetCsvUrl(inputUrl: string): string | null {
+  return buildGoogleSheetCsvUrls(inputUrl)[0] ?? null;
+}
+
+export function parseCsvText(
+  text: string,
+  settings: GameSettings
+): ParsedGameData {
+  const parsed = Papa.parse<Record<string, unknown>>(text, {
+    header: true,
+    skipEmptyLines: 'greedy',
+    transformHeader: normalizeHeader,
+  });
+  return validateAndBuildBoard(parsed.data, settings);
+}
+
 export async function parseQuestionFile(
   file: File,
   settings: GameSettings
@@ -42,12 +86,7 @@ export async function parseQuestionFile(
 
   if (ext === 'csv') {
     const text = await file.text();
-    const parsed = Papa.parse<Record<string, unknown>>(text, {
-      header: true,
-      skipEmptyLines: 'greedy',
-      transformHeader: normalizeHeader,
-    });
-    rows = parsed.data;
+    return parseCsvText(text, settings);
   } else if (ext === 'xlsx' || ext === 'xls') {
     const buffer = await file.arrayBuffer();
     const workbook = XLSX.read(buffer, { type: 'array' });
@@ -115,8 +154,37 @@ export function validateAndBuildBoard(
     const pertanyaan = String(rawRow.pertanyaan ?? '').trim();
     const jawaban = String(rawRow.jawaban ?? '').trim();
     const catatanHost = String(rawRow.catatan_host ?? '').trim();
+    const gambar = String(rawRow.gambar ?? rawRow.image ?? rawRow.foto ?? '').trim();
     const isDD = isTruthyYa(rawRow.daily_double);
     const isFinal = isTruthyYa(rawRow.final);
+
+    // Parse multiple-choice options from opsi_a..opsi_e, a..e, or pilihan/opsi column
+    const cleanOptionPrefix = (s: string) => s.replace(/^[A-Ea-e][.)]\s+/, '').trim();
+    const rawOpsiCols = [
+      rawRow.opsi_a ?? rawRow.a,
+      rawRow.opsi_b ?? rawRow.b,
+      rawRow.opsi_c ?? rawRow.c,
+      rawRow.opsi_d ?? rawRow.d,
+      rawRow.opsi_e ?? rawRow.e,
+    ]
+      .map((v) => cleanOptionPrefix(String(v ?? '').trim()))
+      .filter(Boolean);
+
+    let options: string[] | undefined;
+    if (rawOpsiCols.length >= 2) {
+      options = rawOpsiCols;
+    } else {
+      const combined = String(rawRow.pilihan ?? rawRow.opsi ?? '').trim();
+      if (combined) {
+        const split = combined
+          .split(/\s*\|\s*|\s*;\s*|\r?\n/)
+          .map(cleanOptionPrefix)
+          .filter(Boolean);
+        if (split.length >= 2) {
+          options = split;
+        }
+      }
+    }
     const tipeRaw = String(rawRow.tipe ?? rawRow.jenis ?? '').trim().toLowerCase();
     const isCaseStudy =
       isTruthyYa(rawRow.studi_kasus) ||
@@ -167,6 +235,7 @@ export function validateAndBuildBoard(
           pertanyaan,
           jawaban,
           catatanHost,
+          gambar: gambar || undefined,
         };
       }
       return;
@@ -217,6 +286,8 @@ export function validateAndBuildBoard(
       pertanyaan,
       jawaban,
       catatanHost,
+      gambar: gambar || undefined,
+      options,
       isDailyDouble: isDD,
       isCaseStudy,
       used: false,

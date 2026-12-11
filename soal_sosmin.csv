@@ -1,0 +1,45 @@
+﻿kategori,level,tipe,soal,opsi_a,opsi_b,opsi_c,opsi_d,jawaban,penjelasan,sumber
+SOP BENPUS,Mudah,Isian,Berapa rangkap bon yang diperlukan untuk kebutuhan reimburse?,,,,,3 rangkap,"1 rangkap bon yang sudah terisi, 2 rangkap bon kosong untuk mempermudah pembuatan LPJ",soal_default
+SOP BENPUS,Mudah,Isian,Reimburse dilakukan maksimal ... hari dari tanggal transaksi,,,,,7 hari,,soal_default
+SOP BENPUS,Sedang,Isian,Berapa maksimal peminjaman Cemadiksi?,,,,,Rp500.000,,soal_default
+SOP BENPUS,Sedang,Benar/Salah,"Pada ketentuan reimburse, pembelian yang dilakukan di toko PNJ diperbolehkan.",,,,,Salah,Bon dari toko yang ada di kampus PNJ tidak diterima.,soal_default
+SOP BENPUS,Sulit,Isian,Saldo akhir/sisa dana kegiatan harus dilaporkan dan diserahkan kembali kepada bendahara pusat maksimal ... hari setelah berakhirnya kegiatan,,,,,2 minggu (14 hari),,soal_default
+SOP KOMINFO,Mudah,Isian,Order desain harus diajukan maksimal ... hari sebelum tanggal publikasi,,,,,5 hari,,soal_default
+SOP KOMINFO,Mudah,Isian,Berapa kali maksimal revisi desain?,,,,,2 kali,Revisi maksimal 2 kali dalam 1x24 jam setelah desain dikirim,soal_default
+SOP KOMINFO,Sedang,Isian,Jam operasional maksimal publikasi adalah pukul,,,,,20.30,,soal_default
+SOP KOMINFO,Sedang,Isian,Sebutkan salah satu font yang digunakan dalam SOP desain,,,,,Cinzel (Judul) / Poppins (Sub Judul) / Tan Ashford (Judul) / Montserrat (Heading 1) / Inter (Teks Normal),Salah satu saja sudah benar,soal_default
+SOP KOMINFO,Sulit,Isian,"Sebelum melakukan order, hal yang harus dilakukan terlebih dahulu adalah",,,,,Mengisi spreadsheet jadwal publikasi,,soal_default
+KESTARI,Mudah,Pilihan Ganda,Jenis surat yang diperlukan dalam pengajuan dana adalah,SPn,SPp,SPb,SPd,D. SPd,,soal_default
+KESTARI,Mudah,Isian,"Pada penulisan surat, bagian ""tembusan"" biasanya digunakan untuk keperluan surat apa?",,,,,Peminjaman tempat,,soal_default
+KESTARI,Mudah,Isian,Jenis font yang digunakan dalam proposal adalah,,,,,Arial Narrow,,soal_default
+KESTARI,Mudah,Isian,"Jika terdapat kata berbahasa asing, dalam kaidah kebahasaan maka dalam dokumen harus dituliskan dengan",,,,,Italic,,soal_default
+KESTARI,Mudah,Isian,"Berapa ukuran logo pada cover KAK, Proposal, maupun LPJ?",,,,,10 x 10 cm,,soal_default
+KESTARI,Sedang,Isian,"Jika ingin melakukan order nomor surat maupun sertifikat, nama penanggung jawab yang harus dihubungi adalah",,,,,Najwa Sarah,,soal_default
+KESTARI,Sedang,Isian,"Di mana letak kesalahan penomoran surat berikut? ""001/PL2/EXT/SPm/SOSMIN/Kestari/Formadiksi PNJ/V/2026""",,,,,PL2 seharusnya PL3,,soal_default
+KESTARI,Sedang,Benar/Salah,Ukuran spasi yang digunakan untuk isi dokumen KAK dan Proposal adalah 1.15 pt.,,,,,Salah,Spasi yang digunakan adalah 1.5 pt,soal_default
+KESTARI,Sedang,Benar/Salah,"Pada daftar isi Proposal, setelah lembar pengesahan adalah BAB I.",,,,,Salah,Setelah lembar pengesahan adalah ringkasan kegiatan,soal_default
+KESTARI,Sulit,Isian,Sebutkan matriks urutan tanda tangan LPJ yang diserahkan pada gedung Q dari kanan atas,,,,,Ketua Pelaksana - Ketua Umum - Pembina Formadiksi - Wadir Bidang Kemahasiswaan,,soal_default
+KESTARI,Sulit,Pilihan Ganda,"Aku adalah program kerja internal forum, tetapi aku menggunakan fasilitas ruang auditorium gedung perpustakaan. Dokumen pasca-kegiatan yang aku gunakan adalah menggunakan format",LPJ Kemahasiswaan,KAK,LPJ Formadiksi,,A. LPJ Kemahasiswaan,,soal_default
+KESTARI,Sulit,Benar/Salah,"Pada LPJ, susunan kepanitiaan masuk pada daftar lampiran.",,,,,Salah,Susunan kepanitiaan sudah masuk sebagai isi BAB II Pelaksanaan Kegiatan,soal_default
+KESTARI,Sulit,Benar/Salah,"Dalam pembuatan surat peminjaman tempat, yang tercantum dalam lembar tembusan adalah Direktur, Wakil Direktur Bidang Akademik, Para Ketua Jurusan, Administrasi Jurusan.",,,,,Salah,Yang tercantum: 1. Wakil Direktur III PNJ 2. Kepala Urusan Rumah Tangga 3. Kepala Satuan Pengamanan Kampus 4. Helper Gedung Pusat Unggulan Teknologi,soal_default
+KESTARI,Spesial,Studi Kasus,"Lakukan simulasi order pada departemen Kominfo. Isi format berikut: [ORDER DESAIN/BC] Biro/Departemen pemohon, Tugas untuk, Penanggung jawab/PIC, Tanggal hasil produksi, Pukul hasil produksi, Tugas produksi, Nama agenda/proker, Ukuran/format, Isi konten, Brief singkat/catatan tambahan, Referensi/bahan pendukung, Narahubung.",,,,,Semua 12 kolom format order terisi lengkap dan logis,Dinilai dari kelengkapan kolom; pastikan tanggal order minimal 5 hari sebelum publikasi dan jadwal sudah diisi di spreadsheet jadwal publikasi,soal_default
+Kesekretariatan,Mudah,Pilihan Ganda,"Singkatan ""Yth."" pada surat resmi berarti",Yang terhormat,Yang tercinta,Yang tertulis,Yang terlampir,A. Yang terhormat,,tambahan
+Kesekretariatan,Mudah,Pilihan Ganda,Dokumen yang mencatat hasil dan keputusan rapat disebut,Notulensi,Proposal,Daftar hadir,Disposisi,A. Notulensi,,tambahan
+Kesekretariatan,Mudah,Benar/Salah,Satu nomor surat boleh dipakai untuk dua surat yang berbeda.,,,,,Salah,Nomor surat bersifat unik untuk tiap surat keluar,tambahan
+Kesekretariatan,Mudah,Pilihan Ganda,Penulisan tanggal yang benar pada surat resmi adalah,5-12-2026,5 Desember 2026,5/Des/26,"Desember 5, 2026",B. 5 Desember 2026,,tambahan
+Kesekretariatan,Mudah,Benar/Salah,"Bagian ""Hal"" pada surat berisi ringkasan inti isi surat.",,,,,Benar,,tambahan
+Kesekretariatan,Mudah,Benar/Salah,"Penulisan ""dikantor"" untuk keterangan tempat sudah benar.",,,,,Salah,"Kata depan ""di"" untuk tempat dipisah: ""di kantor""",tambahan
+Kesekretariatan,Sedang,Pilihan Ganda,Bagian surat yang berada tepat setelah isi surat dan sebelum tanda tangan adalah,Tembusan,Salam penutup,Lampiran,Kop surat,B. Salam penutup,,tambahan
+Kesekretariatan,Sedang,Benar/Salah,Notulensi boleh ditulis tanpa mencatat waktu dan tempat rapat.,,,,,Salah,"Hari/tanggal, waktu, tempat, peserta, agenda, dan keputusan wajib dicatat",tambahan
+Kesekretariatan,Sedang,Pilihan Ganda,Surat keluar yang sudah ditandatangani sebaiknya diarsipkan dalam bentuk,Fisik saja,Softcopy saja,Fisik dan softcopy (scan),Tidak perlu diarsipkan,C. Fisik dan softcopy (scan),,tambahan
+Kesekretariatan,Sedang,Pilihan Ganda,Penulisan bulan pada nomor surat umumnya memakai,Angka Romawi,Nama bulan penuh,Singkatan tiga huruf,Angka Arab dua digit,A. Angka Romawi,,tambahan
+Kesekretariatan,Sedang,Benar/Salah,"Penulisan lampiran ""1 (satu) berkas"" pada surat resmi sudah benar.",,,,,Benar,,tambahan
+Kesekretariatan,Sedang,Pilihan Ganda,Yang BUKAN unsur wajib isi undangan rapat adalah,Hari dan tanggal,Tempat,Agenda,Rekap saldo kas,D. Rekap saldo kas,,tambahan
+Kesekretariatan,Sulit,Pilihan Ganda,Kode EXT pada penomoran surat menandakan surat,Internal,Eksternal,Edaran,Keputusan,B. Eksternal,,tambahan
+Kesekretariatan,Sulit,Benar/Salah,Keputusan dalam notulensi sebaiknya dicatat lengkap dengan penanggung jawab dan tenggat waktunya.,,,,,Benar,,tambahan
+Kesekretariatan,Sulit,Pilihan Ganda,Penulisan hari yang baku adalah,Jum'at,Jumat,Jumaat,Jumah,B. Jumat,,tambahan
+Kesekretariatan,Sulit,Benar/Salah,"Salam pembuka ""Dengan hormat,"" diakhiri tanda koma.",,,,,Benar,,tambahan
+Kesekretariatan,Sulit,Pilihan Ganda,Surat yang dibuat untuk meminta pihak lain hadir dalam suatu kegiatan disebut,Surat undangan,Surat tugas,Surat keputusan,Surat pengantar,A. Surat undangan,,tambahan
+Kesekretariatan,Spesial,Studi Kasus,"H-1 kegiatan, ketua pelaksana minta surat peminjaman tempat segera. Nomor surat belum diorder dan tanggal kegiatan di draft surat beda dengan proposal. Apa yang lu lakukan sebagai staf kesekretariatan?",,,,,Cek tanggal ke proposal lalu koreksi draft; order nomor surat ke penanggung jawab; minta persetujuan/tanda tangan pejabat; tegur sopan bahwa pengajuan seharusnya jauh hari; arsipkan hasilnya,"Intinya: verifikasi data, nomor resmi, tanda tangan, arsip",tambahan
+Kesekretariatan,Spesial,Studi Kasus,Notulis rapat mendadak berhalangan hadir 30 menit sebelum rapat besar dimulai. Apa yang lu lakukan?,,,,,Hubungi staf pengganti/atasan biro; siapkan template notulensi dan daftar hadir; pastikan rapat tetap tercatat (rekam jika perlu); rapikan dan distribusikan notulensi setelah rapat,"Intinya: ada pengganti, template siap, notulensi tetap selesai",tambahan
+Kesekretariatan,Spesial,Studi Kasus,Ketahuan dua surat keluar memakai nomor yang sama (012). Satu sudah terkirim. Bagaimana menanganinya?,,,,,Telusuri dari buku/rekap nomor surat; tentukan surat mana yang sah; terbitkan nomor baru untuk surat lain dan tarik/ganti surat yang terkirim dengan pemberitahuan; perbaiki rekap; cegah ulang dengan satu penanggung jawab pencatatan nomor,"Intinya: telusuri, perbaiki, komunikasikan, cegah",tambahan

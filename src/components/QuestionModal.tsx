@@ -11,8 +11,11 @@ import {
   Zap,
   Clock,
   MessageSquareText,
+  Image as ImageIcon,
+  ZoomIn,
 } from 'lucide-react';
 import { useGameStore } from '../store/gameStore';
+import { resolveQuestionImage } from '../utils/image';
 import { sound } from '../utils/sound';
 
 export const QuestionModal: React.FC = () => {
@@ -23,6 +26,7 @@ export const QuestionModal: React.FC = () => {
     settings,
     activeQuestion,
     hostPanelVisible,
+    uploadedImages,
     applyQuestionResult,
     finishQuestionAndAdvanceTurn,
   } = useGameStore();
@@ -58,6 +62,25 @@ export const QuestionModal: React.FC = () => {
   const [isSteal, setIsSteal] = useState<boolean>(false);
   const [revealed, setRevealed] = useState<boolean>(false);
   const [participantAnswer, setParticipantAnswer] = useState<string>('');
+  const [selectedOptionIdx, setSelectedOptionIdx] = useState<number | null>(null);
+  const [zoomedImage, setZoomedImage] = useState<boolean>(false);
+
+  const imageSrc = resolveQuestionImage(question?.gambar, uploadedImages);
+  const options = question?.options && question.options.length >= 2 ? question.options : null;
+  const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+
+  const isOptionCorrect = (idx: number, optText: string) => {
+    if (!question) return false;
+    const ans = question.jawaban.trim().toLowerCase();
+    const letter = optionLetters[idx]?.toLowerCase() ?? '';
+    return (
+      ans === letter ||
+      ans.startsWith(`${letter}.`) ||
+      ans.startsWith(`${letter})`) ||
+      ans === optText.trim().toLowerCase() ||
+      ans.includes(optText.trim().toLowerCase())
+    );
+  };
 
   const defaultDuration = question ? settings.timers[question.level] : 30;
   const [timeLeft, setTimeLeft] = useState<number>(defaultDuration);
@@ -73,6 +96,7 @@ export const QuestionModal: React.FC = () => {
     setIsSteal(false);
     setRevealed(false);
     setParticipantAnswer('');
+    setSelectedOptionIdx(null);
     const dur = settings.timers[question.level];
     setTimeLeft(dur);
     setTimerRunning(!question.isDailyDouble);
@@ -104,29 +128,37 @@ export const QuestionModal: React.FC = () => {
     if (!question || phase !== 'question') return;
     setTimerRunning(false);
     sound.playCorrect();
+    const chosenOptionNote =
+      options && selectedOptionIdx !== null
+        ? `Pilihan: ${optionLetters[selectedOptionIdx]}. ${options[selectedOptionIdx]}`
+        : undefined;
     applyQuestionResult({
       teamId: answeringTeamId,
       question,
       isCorrect: true,
       isSteal,
       wager: question.isDailyDouble ? wager : undefined,
-      participantAnswer: isCaseStudy ? participantAnswer : undefined,
+      participantAnswer: isCaseStudy ? participantAnswer : chosenOptionNote,
     });
     setRevealed(true);
     setPhase('done');
-  }, [question, phase, answeringTeamId, isSteal, wager, isCaseStudy, participantAnswer, applyQuestionResult]);
+  }, [question, phase, answeringTeamId, isSteal, wager, isCaseStudy, participantAnswer, options, selectedOptionIdx, applyQuestionResult]);
 
   const handleWrong = useCallback(() => {
     if (!question || phase !== 'question') return;
     setTimerRunning(false);
     sound.playWrong();
+    const chosenOptionNote =
+      options && selectedOptionIdx !== null
+        ? `Pilihan: ${optionLetters[selectedOptionIdx]}. ${options[selectedOptionIdx]}`
+        : undefined;
     applyQuestionResult({
       teamId: answeringTeamId,
       question,
       isCorrect: false,
       isSteal,
       wager: question.isDailyDouble ? wager : undefined,
-      participantAnswer: isCaseStudy ? participantAnswer : undefined,
+      participantAnswer: isCaseStudy ? participantAnswer : chosenOptionNote,
     });
 
     if (question.isDailyDouble) {
@@ -161,6 +193,7 @@ export const QuestionModal: React.FC = () => {
     setAnsweringTeamId(teamId);
     setIsSteal(true);
     setParticipantAnswer('');
+    setSelectedOptionIdx(null);
     setTimeLeft(settings.timers[question.level]);
     setPhase('question');
     setTimerRunning(true);
@@ -243,6 +276,17 @@ export const QuestionModal: React.FC = () => {
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs sm:text-sm">
                 <MessageSquareText className="w-3.5 h-3.5" />
                 Studi Kasus
+              </span>
+            )}
+            {options && (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-50 text-purple-700 font-extrabold text-xs sm:text-sm">
+                Pilihan Ganda
+              </span>
+            )}
+            {imageSrc && (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-extrabold text-xs sm:text-sm">
+                <ImageIcon className="w-3.5 h-3.5" />
+                Bergambar
               </span>
             )}
           </div>
@@ -341,16 +385,88 @@ export const QuestionModal: React.FC = () => {
             </motion.div>
           ) : (
             <div className="w-full space-y-6 text-center">
+              {/* Question Image */}
+              {options && (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-50 text-purple-700 font-extrabold text-xs sm:text-sm">
+                Pilihan Ganda
+              </span>
+            )}
+            {imageSrc && (
+                <div className="relative inline-block group mx-auto">
+                  <img
+                    src={imageSrc}
+                    alt="Gambar Soal"
+                    onClick={() => setZoomedImage(true)}
+                    className="max-h-[38vh] w-auto mx-auto rounded-2xl border border-zinc-200 shadow-sm object-contain cursor-zoom-in bg-[#F5F5F7]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setZoomedImage(true)}
+                    className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 text-white text-xs font-bold opacity-85 group-hover:opacity-100 transition"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" /> Perbesar
+                  </button>
+                </div>
+              )}
+
               {/* Question Text */}
               <h1
                 className={`font-bold leading-tight text-[#121214] tracking-tight ${
-                  isLongQuestion
+                  isLongQuestion || imageSrc || options
                     ? 'text-2xl sm:text-3xl xl:text-4xl'
                     : 'text-3xl sm:text-5xl xl:text-6xl'
                 }`}
               >
                 {question.pertanyaan}
               </h1>
+
+              {/* Multiple Choice Options */}
+              {options && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-4xl mx-auto text-left pt-2">
+                  {options.map((opt, idx) => {
+                    const letter = optionLetters[idx] ?? String(idx + 1);
+                    const isSelected = selectedOptionIdx === idx;
+                    const isRightOption = revealed && isOptionCorrect(idx, opt);
+                    const isWrongSelected =
+                      revealed && isSelected && !isRightOption;
+
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        disabled={phase !== 'question'}
+                        onClick={() =>
+                          setSelectedOptionIdx(isSelected ? null : idx)
+                        }
+                        className={`flex items-center gap-3.5 p-4 rounded-2xl border-2 text-left transition ${
+                          isRightOption
+                            ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
+                            : isWrongSelected
+                            ? 'border-[#FF1A33] bg-[#FFE8EB] text-[#121214]'
+                            : isSelected
+                            ? 'border-[#FF1A33] bg-[#FFE8EB]/60 text-[#121214] shadow-sm'
+                            : 'border-zinc-200 bg-[#F5F5F7]/60 hover:border-zinc-400 text-[#121214]'
+                        }`}
+                      >
+                        <span
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-base shrink-0 ${
+                            isRightOption
+                              ? 'bg-emerald-600 text-white'
+                              : isSelected
+                              ? 'bg-[#FF1A33] text-white'
+                              : 'bg-white border border-zinc-300 text-[#121214]'
+                          }`}
+                        >
+                          {letter}
+                        </span>
+                        <span className="font-bold text-base sm:text-xl leading-snug">
+                          {opt}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Host Input for Case Study Answers */}
               {isCaseStudy && phase === 'question' && (
@@ -538,6 +654,20 @@ export const QuestionModal: React.FC = () => {
                 )}
               </div>
             </div>
+          </div>
+        )}
+
+        {/* Lightbox Zoom for Image */}
+        {zoomedImage && imageSrc && (
+          <div
+            onClick={() => setZoomedImage(false)}
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-6 cursor-zoom-out"
+          >
+            <img
+              src={imageSrc}
+              alt="Gambar Soal Diperbesar"
+              className="max-w-full max-h-full rounded-2xl object-contain shadow-2xl"
+            />
           </div>
         )}
       </motion.div>

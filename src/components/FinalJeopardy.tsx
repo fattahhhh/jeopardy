@@ -12,6 +12,7 @@ import {
   SkipForward,
 } from 'lucide-react';
 import { useGameStore } from '../store/gameStore';
+import { resolveQuestionImage } from '../utils/image';
 import { sound } from '../utils/sound';
 
 export const FinalJeopardy: React.FC = () => {
@@ -19,6 +20,7 @@ export const FinalJeopardy: React.FC = () => {
     teams,
     finalQuestion,
     settings,
+    uploadedImages,
     setFinalQuestion,
     applyFinalResult,
     goToResults,
@@ -252,6 +254,17 @@ export const FinalJeopardy: React.FC = () => {
           animate={{ opacity: 1, scale: 1 }}
           className="rounded-3xl border border-zinc-200 bg-white p-8 sm:p-12 shadow-sm text-center space-y-8"
         >
+          {(() => {
+            const finalImg = resolveQuestionImage(finalQuestion.gambar, uploadedImages);
+            return finalImg ? (
+              <img
+                src={finalImg}
+                alt="Gambar Final Jeopardy"
+                className="max-h-[36vh] w-auto mx-auto rounded-2xl border border-zinc-200 shadow-sm object-contain bg-[#F5F5F7]"
+              />
+            ) : null;
+          })()}
+
           <p className="text-4xl sm:text-5xl font-bold leading-tight text-[#121214]">
             {finalQuestion.pertanyaan}
           </p>
